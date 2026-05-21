@@ -1,3 +1,4 @@
+import re
 from playwright.sync_api import Playwright, sync_playwright
 import subprocess
 import sys
@@ -175,47 +176,47 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
         # ⚠️ CRITICAL: GENDER-SPECIFIC STEP - Only for Female
         if gender.lower() == "female":
             # Step 28 (Female only): Chance you're pregnant - No
-            page.locator("[data-test-id=\"answer-2\"]").click()
+            page.get_by_role("radio", name="No", exact=True).check()
             page.locator("[data-test-id=\"next-button\"]").click()
             print("✅ Step 28 (Female only): Pregnancy - No")
         
         # Step 28/29: Contact with chickenpox/shingles - No
-        page.locator("[data-test-id=\"answer-3\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'29' if gender.lower() == 'female' else '28'}: Chickenpox/shingles contact - No")
         
         # Step 29/30: White of eyes yellow - No
-        page.locator("[data-test-id=\"answer-2\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'30' if gender.lower() == 'female' else '29'}: Eyes yellow - No")
         
         # Step 30/31: Spots or patches of different colours - No
-        page.locator("[data-test-id=\"answer-2\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'31' if gender.lower() == 'female' else '30'}: Different colours - No")
         
         # Step 31/32: Contact with measles - No
-        page.locator("[data-test-id=\"answer-2\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'32' if gender.lower() == 'female' else '31'}: Measles contact - No")
         
         # Step 32/33: Had symptoms in last 2 weeks - No
-        page.locator("[data-test-id=\"answer-4\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'33' if gender.lower() == 'female' else '32'}: Recent symptoms - No")
         
         # Step 33/34: Doctor told HIV/AIDS - No
-        page.locator("[data-test-id=\"answer-2\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'34' if gender.lower() == 'female' else '33'}: HIV/AIDS - No")
         
         # Step 34/35: Itching all over - Yes
-        page.locator("[data-test-id=\"answer-0\"]").click()
+        page.get_by_role("radio", name="Yes", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'35' if gender.lower() == 'female' else '34'}: Itching all over - Yes")
         
         # Step 35/36: Problem so bad it's unbearable - No
-        page.locator("[data-test-id=\"answer-2\"]").click()
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         print(f"✅ Step {'36' if gender.lower() == 'female' else '35'}: Unbearable - No")
         
@@ -224,7 +225,12 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
         print(f"✅ Step {'37' if gender.lower() == 'female' else '36'}: Pharmacist referral selected")
         
         # Step 37/38: Select Honicknowle Pharmacy
-        page.locator("[data-test-id=\"service-details-2000108961\"] [data-test-id=\"start-referral\"]").click()
+        try:
+            page.locator("[data-test-id=\"service-details-2000108961\"] [data-test-id=\"start-referral\"]").click(timeout=5000)
+        except Exception:
+            page.locator("button.nhsuk-card__link").filter(
+                has_text=re.compile("Honicknowle Pharmacy", re.I)
+            ).click(timeout=10000)
         print(f"✅ Step {'38' if gender.lower() == 'female' else '37'}: Honicknowle Pharmacy selected")
         
         # Step 38/39: Who needs help - Me

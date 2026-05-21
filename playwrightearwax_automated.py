@@ -53,65 +53,56 @@ def run_with_params(forename, surname, gender, dob_day, dob_month, dob_year, age
         
         # ==================== CATEGORY SELECTION ====================
         page.get_by_role("link", name="Head, face and neck").click()
-        page.get_by_role("link", name="Fluid or wax coming from the").click()
+        page.get_by_role("link", name="Fluid or wax coming from the ear with no loss of hearing").click()
         
         # ==================== CONSENT ====================
         page.get_by_role("button", name="I understand").click()
         
         # ==================== TRIAGE QUESTIONS ====================
-        # Question 1: Answer "No" (answer-1)
-        page.locator("[data-test-id=\"answer-1\"]").click()
+        # Question 1: Does the skin on your chest, back or tummy feel cold?
         page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 2: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
-        page.locator("[data-test-id=\"next-button\"]").click()
-        
-        # Question 3: Answer "I'm not sure" (answer-1)
-        page.locator("[data-test-id=\"answer-1\"]").click()
+        # Question 2: Have you got earache?
         page.get_by_role("radio", name="I'm not sure").check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 4: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 3: Is your problem just ear wax?
+        page.get_by_role("radio", name="I'm not sure").check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 5: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 4: Is this stopping simple everyday tasks?
+        page.get_by_role("radio", name="No - I feel well enough to do most of my usual daily activities").check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 6: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 5: Is there an object or something else stuck in your ear?
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 7: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 6: Have you suddenly become confused?
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 8: Answer "No" (answer-3)
-        page.locator("[data-test-id=\"answer-3\"]").click()
-        page.locator("[data-test-id=\"answer-3\"]").check()
+        # Question 7: Does it hurt if you press the bone just behind your ear?
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 9: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 8: Have you had a high temperature in the last 12 hours?
+        page.get_by_role("radio", name="No", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
-        # Question 10: Answer "No" (answer-2)
-        page.locator("[data-test-id=\"answer-2\"]").click()
-        page.locator("[data-test-id=\"answer-2\"]").check()
+        # Question 9: Did the discharge start after poking something in your ear?
+        page.get_by_role("radio", name="Yes", exact=True).check()
         page.locator("[data-test-id=\"next-button\"]").click()
         
         # ==================== PHARMACY REFERRAL ====================
         page.locator("[data-test-id=\"CPCS-refer-link\"]").click()
-        page.locator("[data-test-id=\"service-details-2000108961\"] [data-test-id=\"start-referral\"]").click()
+        try:
+            page.locator("[data-test-id=\"service-details-2000108961\"] [data-test-id=\"start-referral\"]").click(timeout=5000)
+        except Exception:
+            page.locator("button.nhsuk-card__link").filter(
+                has_text=re.compile("Honicknowle Pharmacy", re.I)
+            ).click(timeout=10000)
         
         # ==================== INFORMANT TYPE ====================
         page.locator("[data-test-id=\"informant-type-self-label\"]").click()
